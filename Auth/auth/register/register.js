@@ -42,6 +42,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // Run once on load to set initial label
     updateRoleField();
 
+    // Password visibility toggle
+    const togglePasswordBtn = document.getElementById("togglePassword");
+    if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener("click", function () {
+            const isPassword = passwordInput.getAttribute("type") === "password";
+            passwordInput.setAttribute("type", isPassword ? "text" : "password");
+            togglePasswordBtn.textContent = isPassword ? "🙈" : "👁";
+        });
+    }
+
     // 3. Helper function to show success or error messages
     function showMessage(text, type) {
         messageBox.textContent = text;

@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    GLA CAMPUS PORTAL - COMMON DESIGN SYSTEM
    CSS Variables & Universal Base Layouts
    Theme: Kanak Blue Palette (#0866ff)
@@ -65,7 +65,16 @@ body {
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.portal-logo-icon {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
 }
 
 nav {
@@ -238,6 +247,22 @@ nav a.nav-active {
     margin: 0;
 }
 
+.dashboard-section:has(#interviewList) {
+    padding: 18px 24px 20px;
+}
+
+.dashboard-section:has(#interviewList) .section-header-flex {
+    margin-bottom: 10px;
+}
+
+.dashboard-section:has(#interviewList) .section-header-flex h2 {
+    margin-bottom: 6px;
+}
+
+.dashboard-section:has(#interviewList) .section-subtitle {
+    margin: 0;
+}
+
 .skill-tags-group {
     margin-top: 6px;
 }
@@ -350,6 +375,13 @@ nav a.nav-active {
     border: 1px solid var(--success-border);
 }
 
+.badge-rejected,
+.badge-flagged {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
 .skill-mini-tag {
     display: inline-block;
     padding: 2px 7px;
@@ -368,8 +400,8 @@ footer {
     background-color: #102a43;
     color: #ffffff;
     padding: 22px 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: block;
+    text-align: center;
     align-items: center;
 }
 

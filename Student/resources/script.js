@@ -32,3 +32,10 @@ function filterResources() {
 
 resourceSearch.addEventListener("input", filterResources);
 resourceCategory.addEventListener("change", filterResources);
+
+// Logout handler
+document.querySelectorAll(".logout-button").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+        sessionStorage.removeItem("currentUser");
+    });
+});

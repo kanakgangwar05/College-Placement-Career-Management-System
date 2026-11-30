@@ -1,10 +1,33 @@
 // dashboard.js
 // Load order: Chart.js -> data.js -> dashboard.js
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function safeLogoUrl(url) {
+  if (!url) return 'https://placehold.co/24x24?text=?';
+  if (url.startsWith('data:image/') || url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  return 'https://placehold.co/24x24?text=?';
+}
+
 // ===== 0. Welcome banner =====
 const hour = new Date().getHours();
 const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-document.getElementById('welcomeText').textContent = greeting + ', TPO Admin ';
+const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+const adminName = (currentUser && currentUser.name) ? currentUser.name.split(' ')[0] : 'TPO Admin';
+const welcomeEl = document.getElementById('welcomeText');
+if (welcomeEl) {
+  welcomeEl.textContent = `${greeting}, ${adminName}!`;
+}
 
 // ===== 1. Stat cards =====
 const placed = students.filter(s => s.placed);
@@ -20,7 +43,11 @@ document.getElementById('statAverage').textContent = '₹' + average.toFixed(1) 
 
 // ===== 2. Drives (saved by Create Drive page) =====
 
-const drives = JSON.parse(localStorage.getItem('drives') || '[]');
+let drives = JSON.parse(localStorage.getItem('drives') || 'null');
+if (!drives || !Array.isArray(drives) || drives.length === 0) {
+  drives = (typeof DEFAULT_DRIVES !== 'undefined') ? DEFAULT_DRIVES : [];
+  localStorage.setItem('drives', JSON.stringify(drives));
+}
 
 const now = new Date();
 const today = now.getFullYear() + '-' +
@@ -32,24 +59,34 @@ const activeDrives = drives.filter(d => d.deadline >= today);
 document.getElementById('statDrives').textContent = activeDrives.length;
 
 document.getElementById('driveList').innerHTML = drives.length
-  ? drives.map(d => {
+  ? drives.map((d, index) => {
       const isActive = d.deadline >= today;
+      const branchesHtml = (d.branches && d.branches.length ? d.branches : ["All Branches"])
+        .map(b => `<span class="skill-mini-tag">${escapeHtml(b)}</span>`).join("");
+
       return `
-      <li>
-        <img src="${d.logo || 'https://placehold.co/24x24?text=?'}" width="24" height="24"
-             style="border-radius:4px;vertical-align:middle;margin-right:8px" />
-        <strong>${d.company}</strong> - ${d.role} - ₹${d.ctc} LPA
-        (deadline: ${d.deadline})
-        <span class="status-badge ${isActive ? 'badge-selected' : 'badge-flagged'}">
-          ${isActive ? 'Active' : 'Closed'}
-        </span>
-        <button class="delete-drive" data-i="${drives.indexOf(d)}"
-        style="margin-left:10px;border:none;background:#fdecea;color:#c0392b;border-radius:6px;padding:4px 10px;cursor:pointer">
-        Delete
-        </button>
-      </li>`;
+      <div class="tpo-drive-card">
+        <div class="tpo-drive-details">
+          <img src="${safeLogoUrl(d.logo)}" class="tpo-drive-logo" alt="${escapeHtml(d.company)} logo" />
+          <div class="tpo-drive-info">
+            <h3>${escapeHtml(d.company)} — ${escapeHtml(d.role)}</h3>
+            <p>CTC: <strong>₹${escapeHtml(d.ctc)} LPA</strong> &bull; Cutoff: ${escapeHtml(d.minCgpa || "6.0")} CGPA &bull; Deadline: ${escapeHtml(d.deadline)}</p>
+            <div class="skill-tags-group" style="margin-top: 5px;">
+              ${branchesHtml}
+            </div>
+          </div>
+        </div>
+        <div class="tpo-drive-actions">
+          <span class="status-badge ${isActive ? 'badge-selected' : 'badge-flagged'}">
+            ${isActive ? 'Active' : 'Closed'}
+          </span>
+          <button type="button" class="btn-delete-drive" data-i="${index}">
+            Delete
+          </button>
+        </div>
+      </div>`;
     }).join('')
-  : '<li>No drives created yet</li>';
+  : '<div class="job-card" style="justify-content:center;color:var(--text-muted);padding:24px;">No drives created yet. Click "+ Create New Drive" above to publish one.</div>';
 
 // ===== 3. Charts =====
 if (typeof Chart === 'undefined') {
@@ -103,11 +140,18 @@ if (typeof Chart === 'undefined') {
 }
 
 document.getElementById('driveList').addEventListener('click', e => {
-  const btn = e.target.closest('.delete-drive');
+  const btn = e.target.closest('.btn-delete-drive');
   if (!btn) return;
-  if (!confirm('Are You deleting this drive?')) return;
+  if (!confirm('Are you sure you want to delete this drive?')) return;
 
   drives.splice(Number(btn.dataset.i), 1);
   localStorage.setItem('drives', JSON.stringify(drives));
-  location.reload();   // list aur count dobara calculate ho jaayenge
+  location.reload();
+});
+
+// Logout handler
+document.querySelectorAll(".logout-button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    sessionStorage.removeItem("currentUser");
+  });
 });

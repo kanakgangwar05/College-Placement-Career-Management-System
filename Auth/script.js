@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (currentUser && authButtonsContainer) {
         // User is logged in: show greeting and dashboard link + logout
-        let dashboardUrl = "student/index.html";
-        if (currentUser.role === "tpo") dashboardUrl = "tpo/index.html";
-        if (currentUser.role === "recruiter") dashboardUrl = "recruiter/index.html";
+        let dashboardUrl = "../Student/index.html";
+        if (currentUser.role === "tpo") dashboardUrl = "../tpo/HTML/dashboard.html";
+        if (currentUser.role === "recruiter") dashboardUrl = "../recruiter/index.html";
 
         authButtonsContainer.innerHTML = `
             <span style="font-size: 13.5px; font-weight: bold; color: var(--text-main); margin-right: 4px;margin-top:8.3px">
@@ -43,9 +43,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // ------------------------------------------------------------
     const portalCards = document.querySelectorAll(".portal-card");
     const rolePages = [
-        "student/index.html",
-        "recruiter/index.html",
-        "tpo/index.html"
+        "../Student/index.html",
+        "../recruiter/index.html",
+        "../tpo/HTML/dashboard.html"
     ];
 
     portalCards.forEach(function (card, index) {
@@ -55,6 +55,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         card.addEventListener("click", function () {
             if (rolePages[index]) {
+                const defaultRoles = ["student", "recruiter", "tpo"];
+                if (!sessionStorage.getItem("currentUser") && defaultRoles[index]) {
+                    sessionStorage.setItem("currentUser", JSON.stringify({
+                        name: (defaultRoles[index].charAt(0).toUpperCase() + defaultRoles[index].slice(1)) + " User",
+                        email: `${defaultRoles[index]}@gla.ac.in`,
+                        role: defaultRoles[index],
+                        roll: defaultRoles[index] === "student" ? "2415000751" : ""
+                    }));
+                }
                 window.location.href = rolePages[index];
             }
         });

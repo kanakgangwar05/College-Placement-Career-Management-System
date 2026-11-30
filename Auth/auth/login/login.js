@@ -20,6 +20,51 @@ document.addEventListener("DOMContentLoaded", function () {
         if (rememberMeCheckbox) rememberMeCheckbox.checked = true;
     }
 
+    // Password visibility toggle
+    const togglePasswordBtn = document.getElementById("togglePassword");
+    if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener("click", function () {
+            const isPassword = passwordInput.getAttribute("type") === "password";
+            passwordInput.setAttribute("type", isPassword ? "text" : "password");
+            togglePasswordBtn.textContent = isPassword ? "🙈" : "👁";
+        });
+    }
+
+    // Forgot password hint handler
+    const forgotPasswordLink = document.getElementById("forgotPassword");
+    if (forgotPasswordLink) {
+        forgotPasswordLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            const email = emailInput.value.trim().toLowerCase();
+            if (!email) {
+                showMessage("Please enter your email above to recover your password.", "error");
+                emailInput.focus();
+                return;
+            }
+            const users = JSON.parse(localStorage.getItem("portalUsers")) || [];
+            const found = users.find(u => u.email.toLowerCase() === email);
+            if (found) {
+                showMessage(`Account found! Password for ${found.name}: "${found.password}".`, "success");
+            } else {
+                showMessage("Demo account: You can log in directly with any email and password, or choose a portal below.", "success");
+            }
+        });
+    }
+
+    // Direct portal links - initialize user session
+    const portalPills = document.querySelectorAll(".portal-pills a");
+    portalPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+            const role = pill.textContent.trim().toLowerCase();
+            sessionStorage.setItem("currentUser", JSON.stringify({
+                name: (role.charAt(0).toUpperCase() + role.slice(1)) + " User",
+                email: `${role}@gla.ac.in`,
+                role: role,
+                roll: role === "student" ? "2415000751" : ""
+            }));
+        });
+    });
+
     // 3. Helper function to show messages
     function showMessage(text, type) {
         if (!messageBox) return;
@@ -78,11 +123,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // Redirect based on role (Student, TPO, Recruiter)
         setTimeout(function () {
             if (activeRole === "student") {
-                window.location.href = "../../student/index.html";
+                window.location.href = "../../../Student/index.html";
             } else if (activeRole === "tpo") {
-                window.location.href = "../../tpo/index.html";
+                window.location.href = "../../../tpo/HTML/dashboard.html";
             } else if (activeRole === "recruiter") {
-                window.location.href = "../../recruiter/index.html";
+                window.location.href = "../../../recruiter/index.html";
             }
         }, 800);
     });

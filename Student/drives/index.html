@@ -17,7 +17,8 @@
     <header class="dashboard-header">
 
         <a href="../../index.html" class="home-logo">
-            🎓 GLA Campus Portal
+            <img src="../../Auth/images/GLA_University_logo.png" alt="GLA University logo" class="portal-logo-icon">
+            GLA Campus Portal
         </a>
 
         <nav>
@@ -25,10 +26,9 @@
             <a href="index.html" class="nav-active">Placement Drives</a>
             <a href="../resources/index.html">Career Resources</a>
             <a href="../profile/index.html">My Profile</a>
-            <a href="../../index.html">Portal Home</a>
         </nav>
 
-        <a href="../../auth/login/index.html" class="logout-button">
+        <a href="../../Auth/auth/login/index.html" class="logout-button">
             Logout
         </a>
 
@@ -67,7 +67,7 @@
         <!-- Drives List -->
         <section class="dashboard-section">
 
-            <h2>Available Placement Drives (6)</h2>
+            <h2 id="drivesSectionHeading">Available Placement Drives</h2>
 
             <div class="job-list" id="drivesList">
 
@@ -82,7 +82,7 @@
                             <span class="skill-mini-tag">React</span>
                         </div>
                     </div>
-                    <button type="button" class="btn-apply btn-applied" disabled>Applied ✓</button>
+                    <a href="#" class="btn-apply">Apply Now</a>
                 </div>
 
                 <!-- Drive 2 -->
@@ -164,15 +164,7 @@
 
     <!-- Footer -->
     <footer>
-        <div>
-            🎓 <strong>GLA Campus Portal</strong> — Student Career Panel
-        </div>
-        <div>
-            <a href="../index.html">Overview</a>
-            <a href="index.html">Drives</a>
-            <a href="../resources/index.html">Resources</a>
-            <a href="../../index.html">Main Portal</a>
-        </div>
+        <div><strong>GLA Campus Portal</strong> - Student Career Portal</div>
     </footer>
     <script src="script.js"></script>
 </body>

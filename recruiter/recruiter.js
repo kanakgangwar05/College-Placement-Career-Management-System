@@ -591,6 +591,13 @@
         });
     }
 
+    // Logout handler
+    document.querySelectorAll(".logout-button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            sessionStorage.removeItem("currentUser");
+        });
+    });
+
     initializeDashboard();
     initializeApplicants();
     initializeJobForm();

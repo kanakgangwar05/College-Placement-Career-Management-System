@@ -34,19 +34,49 @@ function getStatus(company) {
 
 // Get status badge styling
 function getBadgeClass(status) {
-    if (status === "Offer Extended") {
+    if (status === "Offer Extended" || status === "Offer Released") {
         return "badge-selected";
     }
 
     if (
         status === "Shortlisted" ||
         status === "Interview Scheduled" ||
-        status === "Online Test Cleared"
+        status === "Online Test Cleared" ||
+        status === "Technical Round 2"
     ) {
         return "badge-shortlisted";
     }
 
-    return "";
+    if (status === "Rejected") {
+        return "badge-rejected";
+    }
+
+    if (status === "Applied" || status === "In Review") {
+        return "badge-in-review";
+    }
+
+    return "badge-in-review";
+}
+
+// Personalize student greeting based on logged in user or saved profile
+function personalizeStudent() {
+    const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+    const savedProfile = JSON.parse(localStorage.getItem("studentProfile")) || {};
+    
+    const welcomeTitle = document.querySelector(".welcome-section h1");
+    const welcomeSubtitle = document.querySelector(".welcome-section span");
+
+    const studentName = (currentUser && currentUser.name) || savedProfile.fullName || "Student";
+    const rollNo = (currentUser && currentUser.roll) || savedProfile.roll || "2415000751";
+    const cgpa = savedProfile.cgpa ? parseFloat(savedProfile.cgpa).toFixed(2) : "9.40";
+
+    if (welcomeTitle) {
+        const firstName = studentName.split(" ")[0];
+        welcomeTitle.textContent = `Welcome back, ${firstName}!`;
+    }
+    if (welcomeSubtitle) {
+        welcomeSubtitle.innerHTML = `B.Tech Computer Science & Engineering &bull; Roll No: ${rollNo} &bull; Verified CGPA: ${cgpa}`;
+    }
 }
 
 // Update dashboard statistics
@@ -349,30 +379,56 @@ function updateFeaturedDrives() {
             return name.toLowerCase().includes(company.toLowerCase());
         });
 
-        if (!matchedCompany) {
-            return;
-        }
+        let badge = card.querySelector(".status-badge");
+        let button = card.querySelector(".btn-apply");
 
-        const status = getStatus(matchedCompany);
-        const badge = card.querySelector(".status-badge");
-        const button = card.querySelector(".btn-apply");
-
-        if (badge) {
+        if (matchedCompany) {
+            const status = getStatus(matchedCompany);
+            if (!badge) {
+                badge = document.createElement("span");
+                card.appendChild(badge);
+            }
+            badge.style.display = "inline-flex";
             badge.textContent = status;
             badge.className = "status-badge " + getBadgeClass(status);
-        }
 
-        if (button) {
-            button.textContent = "Applied ✓";
-            button.classList.add("btn-applied");
-            button.removeAttribute("href");
-            button.style.pointerEvents = "none";
+            if (button) {
+                button.textContent = "Applied ✓";
+                button.classList.add("btn-applied");
+                button.removeAttribute("href");
+                button.style.pointerEvents = "none";
+            }
+        } else {
+            // Not yet applied by student: show apply action
+            if (badge) {
+                badge.style.display = "none";
+            }
+            if (!button) {
+                const newBtn = document.createElement("a");
+                newBtn.href = "drives/index.html";
+                newBtn.className = "btn-apply";
+                newBtn.textContent = "Apply Now";
+                card.appendChild(newBtn);
+            } else {
+                button.textContent = "Apply Now";
+                button.classList.remove("btn-applied");
+                button.href = "drives/index.html";
+                button.style.pointerEvents = "auto";
+            }
         }
     });
 }
 
+// Global logout listener
+document.querySelectorAll(".logout-button").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+        sessionStorage.removeItem("currentUser");
+    });
+});
+
 // Main dashboard function
 function renderDashboard() {
+    personalizeStudent();
     updateDashboardStats();
     renderApplications();
     renderInterviews();

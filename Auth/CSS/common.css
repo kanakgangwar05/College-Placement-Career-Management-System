@@ -50,7 +50,7 @@ body {
     background-color: var(--bg-card);
     padding: 15px 40px;
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-columns: 1fr auto;
     align-items: center;
     border-bottom: 1px solid var(--border-light);
     position: sticky;
@@ -350,6 +350,13 @@ nav a.nav-active {
     border: 1px solid var(--success-border);
 }
 
+.badge-rejected,
+.badge-flagged {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
 .skill-mini-tag {
     display: inline-block;
     padding: 2px 7px;
@@ -368,8 +375,8 @@ footer {
     background-color: #102a43;
     color: #ffffff;
     padding: 22px 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: block;
+    text-align: center;
     align-items: center;
 }
 

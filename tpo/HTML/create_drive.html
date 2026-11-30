@@ -3,122 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drive Creation Wizard</title>
+  <title>Drive Creation Wizard - TPO Command Center</title>
+  <link rel="stylesheet" href="../../Common-CSS/common.css" />
   <link rel="stylesheet" href="../CSS/create_drive.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
+  <!-- Header Navigation -->
   <header class="dashboard-header">
-    <a href="../../auth/index.html" class="home-logo">🎓 GLA Campus Portal</a>
+    <a href="../../Auth/index.html" class="home-logo">
+      <img src="../../Auth/images/GLA_University_logo.png" alt="GLA University logo" class="portal-logo-icon">
+      GLA Campus Portal
+    </a>
     <nav>
-      <a href="dashboard.html">Dashboard</a>
+      <a href="dashboard.html">Overview</a>
       <a href="create_drive.html" class="nav-active">Create Drive</a>
       <a href="students.html">Students</a>
     </nav>
-    <a href="../../auth/login.html" class="logout-button">Logout</a>
+    <a href="../../Auth/auth/login/index.html" class="logout-button">Logout</a>
   </header>
 
+  <!-- Main Content Area -->
   <main class="dashboard">
 
-    <!-- Step indicator -->
+    <!-- Welcome Banner -->
+    <section class="welcome-section">
+      <p>TPO Command Center</p>
+      <h1>Drive Creation Wizard</h1>
+      <span>Configure campus drive specifications, technical criteria, CTC compensation packages, and application deadlines.</span>
+
+      <div class="quick-actions-bar">
+        <a href="dashboard.html" class="btn-secondary-action"><span>📊</span> Analytics Overview</a>
+        <a href="students.html" class="btn-secondary-action"><span>👥</span> Student Verification Grid</a>
+      </div>
+    </section>
+
+    <!-- Visual Stepper Indicator -->
     <div class="stepper">
       <div class="step active">
         <div class="step-circle">1</div>
-        <span>Company Details</span>
+        <span>Company & Role</span>
       </div>
       <div class="step-line"></div>
-      <div class="step">
+      <div class="step active">
         <div class="step-circle">2</div>
-        <span>CTC & Deadlines</span>
+        <span>CTC & Deadline</span>
       </div>
       <div class="step-line"></div>
-      <div class="step">
+      <div class="step active">
         <div class="step-circle">3</div>
-        <span>Eligibility</span>
+        <span>Eligibility Criteria</span>
       </div>
     </div>
 
-   <form class="dashboard-section drive-form" id="driveForm">
+    <!-- Drive Specification Form -->
+    <form id="driveForm">
 
-      <div class="section-header-flex">
-        <h2>Company Branding</h2>
-      </div>
-
-      <div class="form-group">
-        <label for="companyName">Company Name</label>
-        <input type="text" id="companyName" name="companyName" placeholder="e.g., Google" />
-      </div>
-
-      <div class="form-group">
-        <label for="companyLogo">Company Logo</label>
-        <div class="logo-upload-row">
-          <img src="https://placehold.co/60x60?text=Logo" alt="Company logo preview" class="logo-preview" />
-          <label for="companyLogo" class="btn-secondary-action">
-            <i class="fa-solid fa-upload"></i> Choose File
-          </label>
-          <input type="file" id="companyLogo" name="companyLogo" hidden />
+      <!-- Section 1: Company Branding & Role -->
+      <section class="dashboard-section">
+        <div class="section-header-flex">
+          <h2>1. Company & Role Information</h2>
         </div>
-      </div>
+        <p class="section-subtitle">Basic identity details about the hiring organization and job role.</p>
 
-      <div class="form-group">
-        <label for="jobRole">Job Role</label>
-        <input type="text" id="jobRole" name="jobRole" placeholder="e.g., Software Engineer" />
-      </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="companyName">Company Name *</label>
+            <input type="text" id="companyName" name="companyName" placeholder="e.g., Google / Microsoft / Oracle" required />
+          </div>
 
-      <hr class="section-divider" />
+          <div class="form-group">
+            <label for="jobRole">Job Role / Designation *</label>
+            <input type="text" id="jobRole" name="jobRole" placeholder="e.g., Associate Software Engineer" required />
+          </div>
+        </div>
 
-      <div class="section-header-flex">
-        <h2>CTC &amp; Deadlines</h2>
-      </div>
+        <div class="form-group">
+          <label for="companyLogo">Company Logo (Optional)</label>
+          <div class="logo-upload-row">
+            <img src="https://placehold.co/60x60?text=Logo" alt="Company logo preview" class="logo-preview" />
+            <label for="companyLogo" class="btn-secondary-action" style="cursor: pointer;">
+              <i class="fa-solid fa-upload"></i> Choose Logo Image
+            </label>
+            <input type="file" id="companyLogo" name="companyLogo" accept="image/*" hidden />
+            <small style="color: var(--text-muted);">Max 200 KB PNG/JPG file</small>
+          </div>
+        </div>
+      </section>
 
-      <div class="form-group">
-        <label for="ctc">CTC (in LPA)</label>
-        <input type="number" id="ctc" name="ctc" placeholder="e.g., 12" />
-      </div>
+      <!-- Section 2: CTC & Registration Timeline -->
+      <section class="dashboard-section">
+        <div class="section-header-flex">
+          <h2>2. Compensation & Timeline</h2>
+        </div>
+        <p class="section-subtitle">Package details and registration deadline for graduating batch.</p>
 
-      <div class="form-group">
-        <label for="deadline">Registration Deadline</label>
-        <input type="date" id="deadline" name="deadline" />
-      </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="ctc">Salary Package (CTC in LPA) *</label>
+            <input type="number" step="0.5" id="ctc" name="ctc" placeholder="e.g., 14.5" required />
+          </div>
 
-      <hr class="section-divider" />
+          <div class="form-group">
+            <label for="deadline">Registration Deadline *</label>
+            <input type="date" id="deadline" name="deadline" required />
+          </div>
+        </div>
+      </section>
 
-      <div class="section-header-flex">
-        <h2>Selection Cutoffs</h2>
-      </div>
+      <!-- Section 3: Academic Cutoffs & Branch Eligibility -->
+      <section class="dashboard-section">
+        <div class="section-header-flex">
+          <h2>3. Eligibility & Selection Cutoffs</h2>
+        </div>
+        <p class="section-subtitle">Academic eligibility filters enforced for student applications.</p>
 
-      <div class="form-group">
-        <label for="minCgpa">Minimum CGPA</label>
-        <input type="number" step="0.1" id="minCgpa" name="minCgpa" placeholder="e.g., 7.5" />
-      </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="minCgpa">Minimum CGPA Cutoff *</label>
+            <input type="number" step="0.1" id="minCgpa" name="minCgpa" placeholder="e.g., 7.5" value="7.0" required />
+          </div>
 
-      <div class="form-group">
-        <label for="branches">Eligible Branches</label>
-        <select id="branches" name="branches" multiple>
-          <option value="CSE">CSE</option>
-          <option value="ECE">ECE</option>
-          <option value="ME">ME</option>
-          <option value="Civil">Civil</option>
-        </select>
-      </div>
+          <div class="form-group">
+            <label for="backlogs">Max Active Backlogs Allowed *</label>
+            <input type="number" id="backlogs" name="backlogs" placeholder="e.g., 0" value="0" required />
+          </div>
+        </div>
 
-      <div class="form-group">
-        <label for="backlogs">Max Active Backlogs Allowed</label>
-        <input type="number" id="backlogs" name="backlogs" placeholder="e.g., 0" />
-      </div>
+        <div class="form-group">
+          <label for="branches">Eligible Engineering Branches *</label>
+          <small style="color: var(--text-muted); display: block; margin-bottom: 6px;">Hold Ctrl (Windows) or Cmd (Mac) to select multiple branches</small>
+          <select id="branches" name="branches" multiple required>
+            <option value="CSE" selected>Computer Science & Engineering (CSE)</option>
+            <option value="IT" selected>Information Technology (IT)</option>
+            <option value="ECE">Electronics & Communication (ECE)</option>
+            <option value="ME">Mechanical Engineering (ME)</option>
+            <option value="Civil">Civil Engineering (Civil)</option>
+          </select>
+        </div>
 
-      <div class="form-actions-bar">
-        <button type="button" class="btn-secondary-action">Back</button>
-        <button type="submit" class="btn-primary-action">Create Drive</button>
-      </div>
+        <div class="form-actions-bar" style="margin-top: 25px;">
+          <a href="dashboard.html" class="btn-secondary-action">Cancel & Return</a>
+          <button type="submit" class="btn-primary-action"><span>🚀</span> Publish Campus Drive</button>
+        </div>
+      </section>
 
     </form>
 
   </main>
 
+  <!-- Footer -->
+  <footer>
+    <div>GLA Campus Portal — TPO Command Center</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../JS/create_drive.js"></script>
 </body>
-
-<script src="../JS/create_drive.js"></script>
-
 </html>
