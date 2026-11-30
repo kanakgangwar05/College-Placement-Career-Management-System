@@ -276,12 +276,7 @@
         }
 
         function renderOffers() {
-            const rowRolls = new Set(rows.map((applicant) => applicant.rollNumber));
-            const preservedStaticOffers = initialOffersMarkup.filter((card) => {
-                const rollMatch = card.textContent.match(/Roll:\s*(\d+)/);
-                return !rollMatch || !rowRolls.has(rollMatch[1]);
-            });
-            offers.replaceChildren(...preservedStaticOffers.map((card) => card.cloneNode(true)));
+            offers.replaceChildren(...initialOffersMarkup.map((card) => card.cloneNode(true)));
             rows.filter((applicant) => applicant.status === "Offer").forEach((applicant) => {
                 const card = document.createElement("article");
                 card.className = "offer-card";
@@ -582,7 +577,7 @@
             jobs.push(job);
             if (!writeStorage(JOB_KEY, jobs)) return;
 
-            feedback.replaceChildren(document.createTextNode("Job posted successfully. "));
+            feedback.replaceChildren(document.createTextNode("Job posted successfully."));
             const dashboardLink = document.createElement("a");
             dashboardLink.href = "../index.html";
             dashboardLink.textContent = "View recruiter dashboard";
@@ -596,13 +591,14 @@
         });
     }
 
+    // Logout handler
+    document.querySelectorAll(".logout-button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            sessionStorage.removeItem("currentUser");
+        });
+    });
+
     initializeDashboard();
     initializeApplicants();
     initializeJobForm();
-
-    document.querySelectorAll(".logout-button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            window.sessionStorage.removeItem("currentUser");
-        });
-    });
 })();

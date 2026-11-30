@@ -64,7 +64,10 @@
                 </div>
 
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Create a password" required>
+                <div class="password-wrapper" style="position: relative;">
+                    <input type="password" id="password" name="password" placeholder="Create a password" required style="width: 100%; padding-right: 38px;">
+                    <button type="button" id="togglePassword" aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 14px;">👁</button>
+                </div>
 
                 <button type="submit" class="btn-auth-submit" id="regBtn">
                     Create Account

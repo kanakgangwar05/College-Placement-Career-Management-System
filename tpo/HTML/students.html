@@ -3,43 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Verification Grid</title>
+  <title>Student Verification Grid - TPO Command Center</title>
+  <link rel="stylesheet" href="../../Common-CSS/common.css" />
   <link rel="stylesheet" href="../CSS/students.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
+  <!-- Header Navigation -->
   <header class="dashboard-header">
-    <a href="../../Auth/index.html" class="home-logo">🎓 GLA Campus Portal</a>
+    <a href="../../Auth/index.html" class="home-logo">
+      <img src="../../Auth/images/GLA_University_logo.png" alt="GLA University logo" class="portal-logo-icon">
+      GLA Campus Portal
+    </a>
     <nav>
-      <a href="dashboard.html">Dashboard</a>
+      <a href="dashboard.html">Overview</a>
       <a href="create_drive.html">Create Drive</a>
       <a href="students.html" class="nav-active">Students</a>
-      <a href="../../Auth/index.html">Portal Home</a>
     </nav>
     <a href="../../Auth/auth/login/index.html" class="logout-button">Logout</a>
   </header>
 
+  <!-- Main Content Area -->
   <main class="dashboard">
 
+    <!-- Welcome Banner -->
+    <section class="welcome-section">
+      <p>TPO Command Center</p>
+      <h1>Student Verification Grid</h1>
+      <span>Verify academic records, filter by engineering branch, and validate student eligibility for placement drives.</span>
+
+      <div class="quick-actions-bar">
+        <a href="create_drive.html" class="btn-primary-action"><span>➕</span> Create Drive</a>
+        <a href="dashboard.html" class="btn-secondary-action"><span>📊</span> Analytics Overview</a>
+      </div>
+    </section>
+
+    <!-- Verification Metrics Summary Cards -->
+    <section class="dashboard-cards">
+      <div class="dashboard-card">
+        <h2>👥</h2>
+        <h3 id="statTotalStudents">--</h3>
+        <p>Total Students</p>
+      </div>
+
+      <div class="dashboard-card card-success">
+        <h2>✅</h2>
+        <h3 id="statVerifiedStudents">--</h3>
+        <p>Verified Records</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>⏳</h2>
+        <h3 id="statPendingStudents">--</h3>
+        <p>Pending Review</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h2>🚩</h2>
+        <h3 id="statFlaggedStudents">--</h3>
+        <p>Flagged Records</p>
+      </div>
+    </section>
+
+    <!-- Main Grid Section -->
     <section class="dashboard-section">
 
       <div class="section-header-flex">
-        <h2>Student Verification Grid</h2>
+        <div>
+          <h2>Registered Students Roster</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">Click checkmark to verify or flag icon to mark discrepancies.</p>
+        </div>
       </div>
-      <p class="section-subtitle">Verify student records or flag discrepancies before drives open</p>
 
+      <!-- Filter & Search Toolbar -->
       <div class="filter-bar">
         <div class="search-box">
           <i class="fa-solid fa-magnifying-glass"></i>
           <input type="text" placeholder="Search by student name..." />
         </div>
+
         <select class="filter-select">
-          <option value="">Filter by Branch</option>
+          <option value="">All Branches</option>
           <option value="CSE">CSE</option>
           <option value="ECE">ECE</option>
           <option value="ME">ME</option>
+          <option value="IT">IT</option>
         </select>
+
         <select class="filter-select">
           <option value="">Sort by Rank</option>
           <option value="asc">CGPA: High to Low</option>
@@ -47,6 +98,7 @@
         </select>
       </div>
 
+      <!-- Students Table -->
       <div class="table-wrapper">
         <table class="student-table">
           <thead>
@@ -55,117 +107,23 @@
               <th>Branch</th>
               <th>CGPA</th>
               <th>Backlogs</th>
-              <th>Status</th>
+              <th>Verification Status</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-
-            <tr>
-              <td class="student-cell">
-                <img src="https://ui-avatars.com/api/?name=Kanak+Gangwar&background=0866ff&color=fff" alt="Kanak Gangwar" class="avatar" />
-                <span>Kanak Gangwar</span>
-              </td>
-              <td>CSE</td>
-              <td>9.40</td>
-              <td>0</td>
-              <td><span class="status-badge badge-selected">Verified</span></td>
-              <td class="action-cell">
-                <button class="icon-btn verify-btn" title="Verify Details">
-                  <i class="fa-solid fa-circle-check"></i>
-                </button>
-                <button class="icon-btn flag-btn" title="Flag Discrepancy">
-                  <i class="fa-solid fa-flag"></i>
-                </button>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="student-cell">
-                <img src="https://ui-avatars.com/api/?name=Ishita+Rastogi&background=0052cc&color=fff" alt="Ishita Rastogi" class="avatar" />
-                <span>Ishita Rastogi</span>
-              </td>
-              <td>CSE</td>
-              <td>9.10</td>
-              <td>0</td>
-              <td><span class="status-badge badge-selected">Verified</span></td>
-              <td class="action-cell">
-                <button class="icon-btn verify-btn" title="Verify Details">
-                  <i class="fa-solid fa-circle-check"></i>
-                </button>
-                <button class="icon-btn flag-btn" title="Flag Discrepancy">
-                  <i class="fa-solid fa-flag"></i>
-                </button>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="student-cell">
-                <img src="https://ui-avatars.com/api/?name=Jai+Karan+Gupta&background=64748b&color=fff" alt="Jai Karan Gupta" class="avatar" />
-                <span>Jai Karan Gupta</span>
-              </td>
-              <td>CSE</td>
-              <td>8.90</td>
-              <td>0</td>
-              <td><span class="status-badge badge-in-review">Pending</span></td>
-              <td class="action-cell">
-                <button class="icon-btn verify-btn" title="Verify Details">
-                  <i class="fa-solid fa-circle-check"></i>
-                </button>
-                <button class="icon-btn flag-btn" title="Flag Discrepancy">
-                  <i class="fa-solid fa-flag"></i>
-                </button>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="student-cell">
-                <img src="https://ui-avatars.com/api/?name=Kakul+Mittal&background=0866ff&color=fff" alt="Kakul Mittal" class="avatar" />
-                <span>Kakul Mittal</span>
-              </td>
-              <td>CSE</td>
-              <td>9.20</td>
-              <td>0</td>
-              <td><span class="status-badge badge-selected">Verified</span></td>
-              <td class="action-cell">
-                <button class="icon-btn verify-btn" title="Verify Details">
-                  <i class="fa-solid fa-circle-check"></i>
-                </button>
-                <button class="icon-btn flag-btn" title="Flag Discrepancy">
-                  <i class="fa-solid fa-flag"></i>
-                </button>
-              </td>
-            </tr>
-
-            <tr>
-              <td class="student-cell">
-                <img src="https://ui-avatars.com/api/?name=Vikram+Malhotra&background=c0392b&color=fff" alt="Vikram Malhotra" class="avatar" />
-                <span>Vikram Malhotra</span>
-              </td>
-              <td>IT</td>
-              <td>8.70</td>
-              <td>1</td>
-              <td><span class="status-badge badge-flagged">Flagged</span></td>
-              <td class="action-cell">
-                <button class="icon-btn verify-btn" title="Verify Details">
-                  <i class="fa-solid fa-circle-check"></i>
-                </button>
-                <button class="icon-btn flag-btn" title="Flag Discrepancy">
-                  <i class="fa-solid fa-flag"></i>
-                </button>
-              </td>
-            </tr>
-
+            <!-- Rendered dynamically by students.js -->
           </tbody>
         </table>
+      </div>
 
-        <div class="pagination">
-          <span class="pagination-info">Showing 1–5 of 5 students</span>
-          <div class="pagination-buttons">
-            <button class="page-btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
-            <button class="page-btn active">1</button>
-            <button class="page-btn" disabled><i class="fa-solid fa-chevron-right"></i></button>
-          </div>
+      <!-- Pagination Information & Controls -->
+      <div class="pagination-bar">
+        <span class="pagination-info">Showing records</span>
+        <div class="pagination-controls">
+          <button type="button" class="page-btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn" disabled><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
 
@@ -173,8 +131,13 @@
 
   </main>
 
+  <!-- Footer -->
+  <footer>
+    <div>GLA Campus Portal — TPO Command Center</div>
+  </footer>
+
+  <!-- Scripts -->
   <script src="../JS/data.js"></script>
   <script src="../JS/students.js"></script>
 </body>
-
 </html>

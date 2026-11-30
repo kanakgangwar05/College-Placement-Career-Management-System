@@ -19,11 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (currentUser.role === "tpo") dashboardUrl = "../tpo/HTML/dashboard.html";
         if (currentUser.role === "recruiter") dashboardUrl = "../recruiter/index.html";
 
-        const firstName = (currentUser.name || "User").split(" ")[0];
-
         authButtonsContainer.innerHTML = `
             <span style="font-size: 13.5px; font-weight: bold; color: var(--text-main); margin-right: 4px;margin-top:8.3px">
-                Hi, ${firstName}
+                Hi, ${currentUser.name.split(" ")[0]}
             </span>
             <a href="${dashboardUrl}" class="btn-primary-action btn-sm">Dashboard</a>
             <button id="logoutBtn" class="btn-secondary-action btn-sm" style="cursor: pointer;">Logout</button>
@@ -55,9 +53,17 @@ document.addEventListener("DOMContentLoaded", function () {
         card.style.cursor = "pointer";
         card.setAttribute("title", "Click to launch this portal");
 
-        card.addEventListener("click", function (event) {
-            if (event.target.closest("a")) return;
+        card.addEventListener("click", function () {
             if (rolePages[index]) {
+                const defaultRoles = ["student", "recruiter", "tpo"];
+                if (!sessionStorage.getItem("currentUser") && defaultRoles[index]) {
+                    sessionStorage.setItem("currentUser", JSON.stringify({
+                        name: (defaultRoles[index].charAt(0).toUpperCase() + defaultRoles[index].slice(1)) + " User",
+                        email: `${defaultRoles[index]}@gla.ac.in`,
+                        role: defaultRoles[index],
+                        roll: defaultRoles[index] === "student" ? "2415000751" : ""
+                    }));
+                }
                 window.location.href = rolePages[index];
             }
         });

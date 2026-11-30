@@ -38,7 +38,7 @@
 }
 
 .form-group input[readonly] {
-    background-color: var(--primary-subtle);
+    background-color: var(--bg-subtle);
     cursor: not-allowed;
 }
 

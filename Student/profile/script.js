@@ -13,9 +13,12 @@ const profileFields = [
     "backlogs"
 ];
 
-// Load saved profile data
+// Load saved profile data or initialize from session
 const savedProfile = JSON.parse(
     localStorage.getItem("studentProfile")
+);
+const currentUser = JSON.parse(
+    sessionStorage.getItem("currentUser")
 );
 
 if (savedProfile) {
@@ -26,6 +29,18 @@ if (savedProfile) {
             field.value = savedProfile[id];
         }
     });
+
+    if (savedProfile.resumeName) {
+        const resumeNameEl = document.getElementById("resumeName");
+        const resumeInfoEl = document.getElementById("resumeInfo");
+        if (resumeNameEl) resumeNameEl.textContent = savedProfile.resumeName;
+        if (resumeInfoEl) resumeInfoEl.textContent = savedProfile.resumeInfo || "Uploaded PDF Resume";
+    }
+} else if (currentUser && currentUser.role === "student") {
+    const nameField = document.getElementById("fullName");
+    const emailField = document.getElementById("email");
+    if (nameField && currentUser.name) nameField.value = currentUser.name;
+    if (emailField && currentUser.email) emailField.value = currentUser.email;
 }
 
 // Calculate profile completion
@@ -125,6 +140,14 @@ saveButton.addEventListener("click", function() {
         profileData[id] = document.getElementById(id).value;
     });
 
+    // Preserve uploaded resume info
+    const currentResumeName = document.getElementById("resumeName").textContent;
+    const currentResumeInfo = document.getElementById("resumeInfo").textContent;
+    if (currentResumeName && currentResumeName !== "No resume selected") {
+        profileData.resumeName = currentResumeName;
+        profileData.resumeInfo = currentResumeInfo;
+    }
+
     // Save profile
     localStorage.setItem(
         "studentProfile",
@@ -134,6 +157,13 @@ saveButton.addEventListener("click", function() {
     updateProfileCompletion();
 
     alert("Profile saved successfully!");
+});
+
+// Logout handler
+document.querySelectorAll(".logout-button").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+        sessionStorage.removeItem("currentUser");
+    });
 });
 
 // Cancel - restore last saved data
@@ -219,10 +249,4 @@ resumeUpload.addEventListener("change", function() {
         "PDF Resume • " + sizeInMB + " MB";
 
     alert("Resume selected successfully!");
-});
-
-document.querySelectorAll(".logout-button").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-        sessionStorage.removeItem("currentUser");
-    });
 });

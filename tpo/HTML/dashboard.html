@@ -3,84 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TPO Analytics Hub</title>
-  <!-- Shared design system (colors, header, cards, buttons, badges) -->
+  <title>TPO Command Center - GLA Campus Portal</title>
+  <link rel="stylesheet" href="../../Common-CSS/common.css" />
   <link rel="stylesheet" href="../CSS/dashboard.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
+  <!-- Header Navigation -->
   <header class="dashboard-header">
-    <a href="../../Auth/index.html" class="home-logo">🎓 GLA Campus Portal</a>
+    <a href="../../Auth/index.html" class="home-logo">
+      <img src="../../Auth/images/GLA_University_logo.png" alt="GLA University logo" class="portal-logo-icon">
+      GLA Campus Portal
+    </a>
     <nav>
-      <a href="dashboard.html" class="nav-active">Dashboard</a>
+      <a href="dashboard.html" class="nav-active">Overview</a>
       <a href="create_drive.html">Create Drive</a>
       <a href="students.html">Students</a>
-      <a href="../../Auth/index.html">Portal Home</a>
     </nav>
     <a href="../../Auth/auth/login/index.html" class="logout-button">Logout</a>
   </header>
 
+  <!-- Main Content Area -->
   <main class="dashboard">
 
-    <!-- Welcome banner -->
+    <!-- Welcome Banner -->
     <section class="welcome-section">
-      <p>TPO Admin Panel</p>
-      <h1 id="welcomeText">Welcome back, TPO Admin</h1>
-      <span>Here's how placements are shaping up this season.</span>
+      <p>TPO Command Center</p>
+      <h1 id="welcomeText">Welcome back, TPO Admin!</h1>
+      <span>Monitor department placement rates, authorize campus drives, and oversee student verifications.</span>
+
+      <div class="quick-actions-bar">
+        <a href="create_drive.html" class="btn-primary-action"><span>➕</span> Create Placement Drive</a>
+        <a href="students.html" class="btn-secondary-action"><span>👥</span> Student Verification Grid</a>
+      </div>
     </section>
 
-    <!-- Stat cards (values are filled by dashboard.js) -->
+    <!-- Summary Board Statistics Cards -->
     <section class="dashboard-cards">
-      <div class="dashboard-card">
-        <div class="stat-icon-circle"><i class="fa-solid fa-chart-pie"></i></div>
-        <h2 id="statPlacement">--</h2>
-        <h3>Placement %</h3>
+      <div class="dashboard-card card-success">
+        <h2>🏆</h2>
+        <h3 id="statPlacement">--</h3>
+        <p>Placement Rate</p>
+        <a href="students.html">View Student Grid &rarr;</a>
       </div>
+
       <div class="dashboard-card">
-        <div class="stat-icon-circle"><i class="fa-solid fa-sack-dollar"></i></div>
-        <h2 id="statHighest">--</h2>
-        <h3>Highest Package</h3>
+        <h2>💰</h2>
+        <h3 id="statHighest">--</h3>
+        <p>Highest Package</p>
+        <a href="#charts-section">View Analytics &rarr;</a>
       </div>
+
       <div class="dashboard-card">
-        <div class="stat-icon-circle"><i class="fa-solid fa-coins"></i></div>
-        <h2 id="statAverage">--</h2>
-        <h3>Average Package</h3>
+        <h2>💼</h2>
+        <h3 id="statAverage">--</h3>
+        <p>Average Package</p>
+        <a href="#charts-section">View Trends &rarr;</a>
       </div>
+
       <div class="dashboard-card">
-        <div class="stat-icon-circle"><i class="fa-solid fa-briefcase"></i></div>
-        <h2 id="statDrives">0</h2>
-        <h3>Active Drives</h3>
+        <h2>📋</h2>
+        <h3 id="statDrives">0</h3>
+        <p>Active Drives</p>
+        <a href="#drives-section">Manage Drives &rarr;</a>
       </div>
     </section>
 
-    <!-- Charts -->
-    <section class="dashboard-section">
-      <h2>Department-wise Placement</h2>
-      <p class="section-subtitle">Percentage of students placed in each branch</p>
-      <div class="chart-box">
-        <canvas id="deptChart"></canvas>
-      </div>
-    </section>
+    <!-- Charts Section (2 Columns) -->
+    <div class="charts-grid" id="charts-section">
+      <section class="dashboard-section">
+        <div class="section-header-flex">
+          <h2>Department-wise Placement</h2>
+        </div>
+        <p class="section-subtitle">Percentage of students placed in each branch</p>
+        <div class="chart-box">
+          <canvas id="deptChart"></canvas>
+        </div>
+      </section>
 
-    <section class="dashboard-section">
-      <h2>Year-on-Year Hiring Trend</h2>
-      <p class="section-subtitle">2022 – 2026</p>
-      <div class="chart-box">
-        <canvas id="trendChart"></canvas>
-      </div>
-    </section>
+      <section class="dashboard-section">
+        <div class="section-header-flex">
+          <h2>Year-on-Year Hiring Trend</h2>
+        </div>
+        <p class="section-subtitle">2022 – 2026 Batch Placement Season</p>
+        <div class="chart-box">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+    </div>
 
-    <!-- Drives created from the Create Drive page -->
-    <section class="dashboard-section">
-      <h2>Created Drives</h2>
-      <p class="section-subtitle">Drives whose registration deadline has not passed</p>
-      <ul id="driveList"></ul>
+    <!-- Drives created by TPO -->
+    <section class="dashboard-section" id="drives-section">
+      <div class="section-header-flex">
+        <div>
+          <h2>Created Campus Placement Drives</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">Authorized drives published for student registration.</p>
+        </div>
+        <a href="create_drive.html" class="btn-primary-action btn-sm">+ Create New Drive</a>
+      </div>
+      <div id="driveList"></div>
     </section>
 
   </main>
 
-  <!-- Order matters: Chart.js -> data.js -> dashboard.js -->
+  <!-- Footer -->
+  <footer>
+    <div>GLA Campus Portal — TPO Command Center</div>
+  </footer>
+
+  <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="../JS/data.js"></script>
   <script src="../JS/dashboard.js"></script>

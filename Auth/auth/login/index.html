@@ -55,13 +55,16 @@
                 <input type="email" id="email" name="email" placeholder="@emailaddress" required>
 
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="12345678" required>
+                <div class="password-wrapper" style="position: relative;">
+                    <input type="password" id="password" name="password" placeholder="••••••••" required style="width: 100%; padding-right: 38px;">
+                    <button type="button" id="togglePassword" aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 10px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 14px;">👁</button>
+                </div>
 
                 <div class="remember">
                     <label>
                         <input type="checkbox" id="rememberMe" checked> Remember me
                     </label>
-                    <a href="#" id="forgotPasswordLink">Forgot password?</a>
+                    <a href="#" id="forgotPassword">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="btn-auth-submit" id="submitBtn">

@@ -198,12 +198,18 @@
 
 #interviewList .job-card {
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     flex-wrap: wrap;
+    min-height: 90px;
+    padding: 14px 24px;
+}
+
+#interviewList .job-card h3 {
+    margin: 0 0 8px;
 }
 
 #interviewList .job-card p {
-    margin-top: 10px;
+    margin: 0;
 }
 
 /* Mobile Responsive */
